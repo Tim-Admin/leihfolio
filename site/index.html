@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b1840">
+<meta name="theme-color" content="#12101c">
 <title>LeihFolio – Vermietungen, Verträge und Rechnungen</title>
 <meta name="description" content="Kostenlose App für kleine Vermietungen: Mietpreis ausrechnen, Mietvertrag und Rechnung schreiben, Kalender und Einnahmen im Blick. Die Daten bleiben auf deinem Gerät.">
 <link rel="icon" href="/app/icon-192.png">
@@ -11,45 +11,157 @@
 <link rel="stylesheet" href="/stil.css">
 </head>
 <body>
-<header><a class="name" href="/">LeihFolio</a><a class="knopf" href="/app/">App öffnen</a></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rechner" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5v3.5M8.5 18h.01M12 18h.01"/></symbol>
+  <symbol id="i-papier" viewBox="0 0 24 24"><path d="M14 2.5H7a2.5 2.5 0 0 0-2.5 2.5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M7.5 13.5h3v3h-3z"/></symbol>
+  <symbol id="i-geld" viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 17v-5M11 17V8M15.5 17v-7M20 17V4.5"/></symbol>
+  <symbol id="i-schloss" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v3"/></symbol>
+  <symbol id="i-handy" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M2.5 19.5h19"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5M20.5 14v.01M14 20.5h.01M17.5 18v2.5h3V17"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#"><img src="/app/icon-192.png" alt="">LeihFolio</a>
+  <nav aria-label="Seite">
+    <a href="#funktionen">Funktionen</a><a href="#ablauf">So geht's</a><a href="#daten">Deine Daten</a><a href="#installieren">Installieren</a>
+  </nav>
+  <a class="btn haupt klein" href="/app/">App öffnen</a>
+</header>
+
 <main>
-  <h1>Vermieten ohne Zettelwirtschaft</h1>
-  <p>LeihFolio hilft dir, Geräte zu vermieten: Musikanlage, Zelt, Beamer oder Werkzeug. Die App rechnet einen fairen Mietpreis aus, schreibt Mietvertrag und Rechnung und zeigt dir, was wann unterwegs ist.</p>
-  <div class="knoepfe"><a class="knopf" href="/app/">LeihFolio öffnen</a><a class="knopf zweit" href="#installieren">Als App installieren</a></div>
+  <section class="hero">
+    <div class="pitch">
+      <h1>Vermieten ohne Zettel&shy;wirtschaft</h1>
+      <p>LeihFolio hilft dir beim Vermieten von Musikanlage, Zelt, Beamer oder Werkzeug. Die App rechnet einen fairen Mietpreis aus, schreibt Mietvertrag und Rechnung und zeigt dir, was wann unterwegs ist.</p>
+      <div class="actions">
+        <a class="btn haupt" href="/app/">LeihFolio öffnen</a>
+        <a class="btn ghost" href="#installieren">Als App installieren</a>
+      </div>
+      <p class="kurz"><b>Kostenlos</b> · ohne Konto · ohne Werbung · Daten bleiben bei dir</p>
+    </div>
 
-  <div class="display">Kostenlos, ohne Konto, ohne Werbung<strong>Deine Daten bleiben bei dir</strong></div>
+    <div class="visual" aria-hidden="true">
+      <div class="kegel"></div>
+      <div class="papier">
+        <b class="titel">Rechnung 2026-014</b>
+        <div class="zwei"><span><strong>Von</strong>Musterverleih<br>Hauptstr. 1, Musterstadt</span><span><strong>An</strong>Erika Mustermann<br>Beispielweg 2, Musterdorf</span></div>
+        <table>
+          <tr><td>Musikanlage</td><td>45,00 €</td></tr>
+          <tr><td>Lichtanlage</td><td>24,00 €</td></tr>
+          <tr><td>1 weiterer Tag</td><td>34,50 €</td></tr>
+          <tr><td>Lieferung (20 km)</td><td>10,00 €</td></tr>
+          <tr class="summe"><td>Gesamt</td><td>113,50 €</td></tr>
+        </table>
+        <span class="stempel">BEZAHLT</span>
+        <p class="fuss">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+      </div>
+      <div class="phone">
+        <div class="ph-top">LeihFolio<span>● abgeglichen</span></div>
+        <div class="ph-h">Erika Mustermann</div>
+        <div class="ph-body">
+          <div class="ph-card"><span>Musikanlage<small>Sa 19.12. bis So 20.12.</small></span><i></i></div>
+          <div class="ph-card"><span>Lichtanlage</span><i></i></div>
+          <div class="ph-card"><span>Nebelmaschine</span><i class="aus"></i></div>
+          <div class="ph-card"><span>Lieferung<small>20 km</small></span><i></i></div>
+        </div>
+        <div class="ph-preis"><small>Kaution<br>360,00 €</small><strong>113,50 €</strong></div>
+        <div class="ph-nav"><b>Vermietungen</b><span>Kalender</span><span>Geräte</span><span>Geld</span></div>
+      </div>
+    </div>
 
-  <h2>Was LeihFolio kann</h2>
-  <div class="karten">
-    <div class="karte"><h3>Mietpreis</h3><p>Aus Kaufpreis, Wartung und Nutzung rechnet die App, was ein Miettag kosten sollte. Weitere Tage, Lieferung und Aufbau kommen dazu.</p></div>
-    <div class="karte"><h3>Vertrag und Rechnung</h3><p>Mit einem Tipp als PDF. Rechnungsnummern laufen automatisch weiter. Den Vertragstext kannst du selbst anpassen.</p></div>
-    <div class="karte"><h3>Kalender</h3><p>Siehst sofort, wenn ein Gerät doppelt vermietet wäre. Termine lassen sich in Google, Apple oder Outlook übernehmen.</p></div>
-    <div class="karte"><h3>Geld</h3><p>Einnahmen, Ausgaben und Anschaffungen pro Jahr. Für die Steuer als Tabelle zum Herunterladen.</p></div>
-  </div>
+    <ul class="perks">
+      <li><svg class="icon"><use href="#i-rechner"/></svg>Fairer Mietpreis aus Kaufpreis, Wartung und Nutzung</li>
+      <li><svg class="icon"><use href="#i-papier"/></svg>Mietvertrag und Rechnung als PDF</li>
+      <li><svg class="icon"><use href="#i-kalender"/></svg>Kalender, der Doppelbuchungen erkennt</li>
+      <li><svg class="icon"><use href="#i-geld"/></svg>Einnahmen und Ausgaben für die Steuer</li>
+    </ul>
+  </section>
 
-  <h2>Deine Daten</h2>
-  <p>Alles, was du einträgst, speichert LeihFolio nur auf deinem Gerät. Es gibt kein Konto und kein Tracking.</p>
-  <p>Willst du Handy, Tablet und Computer abgleichen, schaltest du den Abgleich ein. Dann verschlüsselt die App deine Daten auf dem Gerät, bevor sie ins Internet gehen. Der Schlüssel bleibt auf deinen Geräten. Auch der Betreiber dieser Seite kann die Daten nicht lesen.</p>
-  <p>Ohne Abgleich speichere ab und zu eine Sicherung (Einstellungen → Sicherung). Geht das Gerät verloren, sind die Daten sonst weg.</p>
+  <section id="funktionen">
+    <h2>Was LeihFolio kann</h2>
+    <p class="intro">Alles, was du zum Vermieten brauchst, ohne Tabellen, ohne Abo und ohne Konto.</p>
+    <div class="karten">
+      <div class="karte"><svg class="icon"><use href="#i-rechner"/></svg><h3>Mietpreis</h3><p>Aus Kaufpreis, Wartung und Nutzung rechnet die App, was ein Miettag kosten sollte. Weitere Tage, Lieferung, Aufbau und eigene Arbeiten kommen dazu. Die Kaution auch.</p></div>
+      <div class="karte"><svg class="icon"><use href="#i-papier"/></svg><h3>Vertrag und Rechnung</h3><p>Mit einem Tipp fertig zum Drucken oder als PDF. Rechnungsnummern laufen automatisch weiter, Stornos inklusive. Den Vertragstext passt du selbst an.</p></div>
+      <div class="karte"><svg class="icon"><use href="#i-kalender"/></svg><h3>Kalender</h3><p>Du siehst sofort, wenn ein Gerät doppelt vermietet wäre. Termine übernimmst du mit einem Tipp in Google, Apple oder Outlook.</p></div>
+      <div class="karte"><svg class="icon"><use href="#i-geld"/></svg><h3>Geld</h3><p>Einnahmen, Ausgaben und Anschaffungen pro Jahr, offene Rechnungen im Blick. Für die Steuer als Tabelle zum Herunterladen.</p></div>
+      <div class="karte"><svg class="icon"><use href="#i-offline"/></svg><h3>Wie eine echte App</h3><p>Auf den Startbildschirm legen, im eigenen Fenster öffnen, auch ohne Internet nutzen. Auf Handy, Tablet und Computer.</p></div>
+      <div class="karte"><svg class="icon"><use href="#i-qr"/></svg><h3>Mehrere Geräte</h3><p>QR-Code scannen, fertig: Handy und Computer zeigen dieselben Daten. Verschlüsselt, sodass niemand sonst sie lesen kann.</p></div>
+    </div>
+  </section>
 
-  <h2 id="installieren">Als App installieren</h2>
-  <p>LeihFolio läuft im Browser und lässt sich wie eine App auf den Startbildschirm legen. Danach öffnet sie sich im eigenen Fenster und funktioniert auch ohne Internet.</p>
-  <details open><summary>iPhone und iPad</summary>
-    <ol><li><a href="/app/">LeihFolio</a> in <b>Safari</b> öffnen.</li><li>Unten auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben).</li><li><b>Zum Home-Bildschirm</b> wählen und <b>Hinzufügen</b> tippen.</li></ol>
-    <p class="leise">Wichtig: Safari und die App auf dem Home-Bildschirm haben getrennte Speicher. Nutze danach nur noch die App vom Home-Bildschirm.</p></details>
-  <details><summary>Android</summary>
-    <ol><li><a href="/app/">LeihFolio</a> in <b>Chrome</b> öffnen.</li><li>Oben rechts auf die drei Punkte tippen.</li><li><b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b> wählen.</li></ol></details>
-  <details><summary>Windows, Mac und Linux</summary>
-    <ol><li><a href="/app/">LeihFolio</a> in <b>Chrome</b> oder <b>Edge</b> öffnen.</li><li>In der Adressleiste rechts auf das Symbol <b>Installieren</b> klicken.</li></ol>
-    <p class="leise">Mit Safari auf dem Mac: Menü <b>Ablage</b> → <b>Zum Dock hinzufügen</b>.</p></details>
+  <section id="ablauf">
+    <h2>So geht's</h2>
+    <p class="intro">In fünf Minuten von der ersten Eingabe zur ersten Rechnung.</p>
+    <div class="schritte">
+      <div class="schritt"><h3>Geräte eintragen</h3><p>Name, Kaufpreis, fertig. Dazu Arbeiten wie Aufbau oder Lieferung, pauschal oder pro Kilometer.</p></div>
+      <div class="schritt"><h3>Vermietung anlegen</h3><p>Kunde, Zeitraum und Geräte wählen. Den Preis siehst du sofort, einen eigenen Endpreis kannst du jederzeit setzen.</p></div>
+      <div class="schritt"><h3>Vertrag und Rechnung</h3><p>Vertrag zum Unterschreiben, Rechnung mit fortlaufender Nummer. Bezahlt-Datum eintragen, die Jahresübersicht rechnet mit.</p></div>
+    </div>
+  </section>
 
-  <h2>Gut zu wissen</h2>
-  <ul>
-    <li>Der mitgelieferte Vertragstext ist ein Muster ohne Gewähr und keine Rechtsberatung.</li>
-    <li>Ob deine Rechnungen den Vorgaben für dein Geschäft entsprechen, prüfst du selbst oder mit deiner Steuerberatung.</li>
-    <li>Der Quellcode ist offen: <a href="https://github.com/Tim-Admin/leihfolio" rel="noopener">github.com/Tim-Admin/leihfolio</a> (MIT-Lizenz).</li>
-  </ul>
+  <section id="daten">
+    <div class="daten">
+      <div>
+        <h2>Deine Daten bleiben bei dir</h2>
+        <p class="intro">Was du einträgst, liegt auf deinem Gerät. Nicht auf einem Server, nicht in einer Cloud, die mitliest.</p>
+        <ul>
+          <li><span><b>Kein Konto, kein Tracking.</b> Keine Anmeldung, keine Cookies, keine Werbung.</span></li>
+          <li><span><b>Abgleich nur, wenn du willst.</b> Die App verschlüsselt jeden Eintrag auf dem Gerät, bevor er ins Internet geht. Der Schlüssel bleibt auf deinen Geräten.</span></li>
+          <li><span><b>Sicherung als Datei.</b> Ein Tipp in den Einstellungen, und alles liegt in einer Datei, die du selbst aufbewahrst.</span></li>
+          <li><span><b>Offener Quellcode.</b> Jeder kann nachsehen, wie LeihFolio arbeitet.</span></li>
+        </ul>
+      </div>
+      <div class="abgleich" aria-hidden="true">
+        <div class="geraete">
+          <span class="geraet"><svg class="icon"><use href="#i-handy"/></svg>Handy</span>
+          <span class="geraet"><svg class="icon"><use href="#i-tablet"/></svg>Tablet</span>
+          <span class="geraet"><svg class="icon"><use href="#i-laptop"/></svg>Computer</span>
+        </div>
+        <div class="leitung"></div>
+        <div class="tresor"><svg class="icon"><use href="#i-schloss"/></svg><span>Verschlüsselte Ablage<small>sieht nur unlesbare Zeichen</small></span></div>
+        <p class="geheim">q8Zt3vK1_mXa9LwP0eYc4Rj7Hn2sUb6dG5fVk-oTiQ3yNw8Ex1Ar…</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="installieren">
+    <h2>Als App installieren</h2>
+    <p class="intro">LeihFolio läuft im Browser und lässt sich wie eine App auf den Startbildschirm legen. Danach öffnet sie sich im eigenen Fenster und funktioniert auch ohne Internet.</p>
+    <div class="install">
+      <div class="karte"><svg class="icon"><use href="#i-handy"/></svg><h3>iPhone und iPad</h3>
+        <ol><li><a href="/app/">LeihFolio</a> in <b>Safari</b> öffnen.</li><li>Auf <b>Teilen</b> tippen (Quadrat mit Pfeil).</li><li><b>Zum Home-Bildschirm</b> wählen.</li></ol>
+        <p class="leise">Safari und die App vom Home-Bildschirm haben getrennte Speicher. Nutze danach nur noch die App.</p></div>
+      <div class="karte"><svg class="icon"><use href="#i-tablet"/></svg><h3>Android</h3>
+        <ol><li><a href="/app/">LeihFolio</a> in <b>Chrome</b> öffnen.</li><li>Oben rechts auf die drei Punkte tippen.</li><li><b>App installieren</b> wählen.</li></ol></div>
+      <div class="karte"><svg class="icon"><use href="#i-laptop"/></svg><h3>Windows, Mac, Linux</h3>
+        <ol><li><a href="/app/">LeihFolio</a> in <b>Chrome</b> oder <b>Edge</b> öffnen.</li><li>In der Adressleiste auf <b>Installieren</b> klicken.</li></ol>
+        <p class="leise">Safari auf dem Mac: Ablage → Zum Dock hinzufügen.</p></div>
+    </div>
+  </section>
+
+  <section id="fragen">
+    <h2>Gut zu wissen</h2>
+    <div class="fragen">
+      <details><summary>Was kostet LeihFolio?</summary><p>Nichts. Es gibt keine Bezahlversion, keine Werbung und kein Konto.</p></details>
+      <details><summary>Was passiert, wenn mein Handy kaputtgeht?</summary><p>Mit eingeschaltetem Abgleich holst du dir die Daten auf ein neues Gerät, solange ein anderes Gerät noch verbunden ist. Ohne Abgleich hilft die Sicherungsdatei aus den Einstellungen. Speichere sie ab und zu, die App erinnert dich daran.</p></details>
+      <details><summary>Ist der Vertragstext rechtlich geprüft?</summary><p>Nein. Der mitgelieferte Text ist ein Muster ohne Gewähr und keine Rechtsberatung. Du kannst ihn in den Einstellungen anpassen oder prüfen lassen.</p></details>
+      <details><summary>Passen die Rechnungen für mein Geschäft?</summary><p>Die Rechnungen enthalten die üblichen Angaben, auf Wunsch mit Mehrwertsteuer oder mit Hinweis auf die Kleinunternehmerregelung. Ob das für dich reicht, klärst du am besten mit deiner Steuerberatung.</p></details>
+      <details><summary>Wo ist der Quellcode?</summary><p>Auf <a href="https://github.com/Tim-Admin/leihfolio" rel="noopener">GitHub</a>, unter der MIT-Lizenz.</p></details>
+    </div>
+  </section>
+
+  <section class="schluss">
+    <h2>Leg los</h2>
+    <p class="intro" style="margin-inline:auto">Ohne Anmeldung, direkt im Browser.</p>
+    <div class="actions"><a class="btn haupt" href="/app/">LeihFolio öffnen</a></div>
+  </section>
 </main>
-<footer><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>
+
+<footer><span>LeihFolio · kostenlos und quelloffen</span><span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://github.com/Tim-Admin/leihfolio" rel="noopener">GitHub</a></span></footer>
 </body>
 </html>

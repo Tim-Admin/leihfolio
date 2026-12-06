@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b1840">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12101c">
 <title>LeihFolio</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -12,72 +12,92 @@
 <style>
 :root {
   color-scheme: light dark; /* folgt dem Gerät, app.js kann es fest einstellen */
-  --alu: light-dark(#e8eaf0, #12121c); --flaeche: light-dark(#fff, #1e1f2d); --text: light-dark(#1b1840, #e6e7f0); --leise: light-dark(#565a72, #a9adc4);
-  --linie: light-dark(#c5c9d6, #37394d); --rahmen: light-dark(#878ca3, #74799a); --licht: light-dark(#4527c4, #ab9cff); --rot: light-dark(#b3153a, #ff8da3);
-  --auf: light-dark(#fff, #14122b); /* Schrift auf Knöpfen und roten Flächen */
-  --kongo: light-dark(#1b1840, #35306e); --amber: #ffb638;
-  --schild: Bahnschrift, "DIN Alternate", "Roboto Condensed", sans-serif-condensed, sans-serif;
-  --leiste: 3.6rem;
+  --alu: light-dark(#f2f1f8, #12101c); --flaeche: light-dark(#fff, #1c1a2b); --text: light-dark(#1b1840, #efedf7); --leise: light-dark(#5d5a78, #a19cba);
+  --linie: light-dark(#e3e1ee, #2c2942); --rahmen: light-dark(#b9b5cf, #4a4666); --licht: light-dark(#5b3fd6, #a99bff); --rot: light-dark(#b3153a, #ff8da3);
+  --auf: #15121f; /* Schrift auf dem Farbverlauf */
+  --kongo: light-dark(#1b1840, #2a2560); --amber: #ffb638; --gruen: light-dark(#1f9d74, #4fd1a5);
+  --verlauf: linear-gradient(100deg, #a99bff, #ffb638);
+  --schild: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
+  --leiste: calc(4.2rem + env(safe-area-inset-bottom));
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--alu); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; padding-bottom: calc(var(--leiste) + 1rem); }
-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; max-width: 46rem; margin: auto; padding: 1rem; }
-header b { font: 600 1.1rem var(--schild); }
-#stand { font-size: .85rem; color: var(--leise); text-align: right; text-decoration: none; }
-#stand.offline { color: var(--rot); }
-main { max-width: 46rem; margin: auto; padding: 0 1rem; }
-h1, h2 { font-family: var(--schild); line-height: 1.2; text-wrap: balance; }
-h1 { font-size: 1.8rem; margin: .25rem 0 1rem; }
-h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+body { margin: 0; background: var(--alu); color: var(--text); font: 1rem/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; padding-bottom: calc(var(--leiste) + 1rem);
+  background-image: radial-gradient(70% 320px at 85% -80px, light-dark(#a99bff2e, #a99bff22), transparent), radial-gradient(60% 260px at 0 -60px, light-dark(#ffb63822, #ffb63814), transparent);
+  background-repeat: no-repeat; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 48rem; margin: auto; padding: max(.9rem, env(safe-area-inset-top)) 1rem .9rem; }
+.marke { display: flex; align-items: center; gap: .55rem; font: 600 1.25rem var(--schild); font-stretch: condensed; color: inherit; text-decoration: none; }
+.marke img { width: 30px; height: 30px; border-radius: 8px; }
+#stand { font-size: .8rem; color: var(--leise); text-align: right; text-decoration: none; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; padding: .3rem .75rem; }
+#stand:empty { display: none; }
+#stand.offline { color: var(--rot); border-color: currentColor; }
+main { max-width: 48rem; margin: auto; padding: 0 1rem; }
+h1, h2 { font-family: var(--schild); font-stretch: condensed; line-height: 1.15; text-wrap: balance; }
+main > h1 { font-size: clamp(1.9rem, 6.5vw, 2.5rem); font-weight: 700; margin: .4rem 0 1.1rem;
+  background: linear-gradient(100deg, var(--text) 0 50%, var(--licht)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2 { font-size: 1.35rem; margin: 2.2rem 0 .6rem; }
 a { color: var(--licht); }
-:focus-visible { outline: 3px solid var(--licht); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--licht); outline-offset: 3px; }
 
-nav { position: fixed; inset: auto 0 0; z-index: 2; height: var(--leiste); display: flex; justify-content: center; background: var(--flaeche); border-top: 1px solid var(--linie); }
-nav a { flex: 1 1 auto; max-width: 9rem; display: grid; place-items: center; font: clamp(.72rem, 3vw, .95rem) var(--schild); color: var(--leise); text-decoration: none; border-top: 4px solid transparent; }
-nav a[aria-current] { color: var(--text); font-weight: 600; border-color: var(--licht); }
+nav { position: fixed; inset: auto 0 0; z-index: 2; height: var(--leiste); padding-bottom: env(safe-area-inset-bottom); display: flex; justify-content: center; gap: .25rem;
+  background: color-mix(in srgb, var(--flaeche) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--linie); }
+nav a { flex: 1 1 0; max-width: 7.5rem; min-width: 0; display: grid; place-items: center; align-content: center; gap: .15rem; font: 500 clamp(.66rem, 2.7vw, .82rem) "Segoe UI", system-ui, sans-serif;
+  color: var(--leise); text-decoration: none; }
+nav svg { width: 3rem; height: 1.8rem; padding: .2rem .8rem; border-radius: 999px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+nav a[aria-current] { color: var(--text); font-weight: 600; }
+nav a[aria-current] svg { background: light-dark(#5b3fd61f, #a99bff2e); stroke: var(--licht); }
 
-.liste { list-style: none; margin: 0; padding: 0; background: var(--flaeche); border-radius: 6px; }
+.liste { list-style: none; margin: 0; padding: 0; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; overflow: hidden; }
 .liste li + li { border-top: 1px solid var(--linie); }
-.liste a { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; color: inherit; text-decoration: none; }
+.liste a { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.1rem; color: inherit; text-decoration: none; }
+.liste a:hover { background: light-dark(#f6f5fb, #222036); }
 .liste a > :last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-small { display: block; color: var(--leise); font-size: .875rem; }
+small { display: block; color: var(--leise); font-size: .85rem; font-weight: 400; }
 
 form { display: grid; gap: 1rem; }
 fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .75rem; min-width: 0; }
-legend { font: 600 1.2rem var(--schild); padding: .75rem 0 .5rem; }
+legend { font: 600 1.3rem var(--schild); font-stretch: condensed; padding: .9rem 0 .5rem; }
 .paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; align-items: end; }
-label { display: grid; gap: .25rem; font-size: .925rem; min-width: 0; }
-label.haken { display: flex; align-items: center; gap: .75rem; background: var(--flaeche); padding: .7rem 1rem; border-radius: 6px; font-size: 1rem; }
+label { display: grid; gap: .3rem; font-size: .9rem; color: var(--leise); min-width: 0; }
+label.haken { display: flex; align-items: center; gap: .8rem; background: var(--flaeche); border: 1px solid var(--linie); padding: .75rem 1rem; border-radius: 14px; font-size: 1rem; color: var(--text); cursor: pointer; }
+label.haken:has(:checked) { border-color: var(--licht); box-shadow: 0 0 0 1px var(--licht) inset; }
 label.haken span { flex: 1; }
-input, select, textarea { font: inherit; color: inherit; width: 100%; min-height: 2.75rem; padding: .5rem .7rem; border: 1px solid var(--rahmen); border-radius: 4px; background: var(--flaeche); }
-input[type=checkbox] { width: 1.4rem; min-height: 1.4rem; accent-color: var(--licht); }
+input, select, textarea { font: inherit; color: var(--text); width: 100%; min-height: 2.9rem; padding: .55rem .8rem; border: 1px solid var(--rahmen); border-radius: 12px; background: var(--flaeche); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--licht); box-shadow: 0 0 0 3px light-dark(#5b3fd62e, #a99bff33); }
+input[type=checkbox] { width: 1.35rem; min-height: 1.35rem; accent-color: var(--licht); }
+input[type=checkbox]:focus { box-shadow: none; }
 label.haken input[type=number] { width: 6rem; }
 .speziell { display: grid; grid-template-columns: 1fr 4.5rem 5.5rem; gap: .5rem; }
 .posten { display: grid; grid-template-columns: 1fr 7rem; gap: .5rem; }
 
-button, .knopf { font: 600 1rem var(--schild); min-height: 2.75rem; padding: .5rem 1.1rem; border: 2px solid var(--licht); border-radius: 4px; background: var(--licht); color: var(--auf); cursor: pointer; text-decoration: none; display: inline-grid; place-items: center; }
-button.zweit, .knopf.zweit { background: transparent; color: var(--licht); }
-button.weg { background: transparent; border-color: transparent; color: var(--rot); }
+button, .knopf { font: 600 1rem "Segoe UI", system-ui, sans-serif; min-height: 2.9rem; padding: .6rem 1.3rem; border: 0; border-radius: 999px;
+  background: var(--verlauf); color: var(--auf); cursor: pointer; text-decoration: none; display: inline-grid; place-items: center; box-shadow: 0 4px 18px #ffb63833; }
+button:hover, .knopf:hover { filter: brightness(1.06); }
+button.zweit, .knopf.zweit { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--rahmen); }
+button.zweit:hover, .knopf.zweit:hover { box-shadow: inset 0 0 0 1.5px var(--licht); }
+button.weg { background: transparent; color: var(--rot); box-shadow: none; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
 
-.display { position: sticky; bottom: var(--leiste); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 1rem; background: var(--kongo); color: #fff; border-radius: 6px 6px 0 0; font-family: var(--schild); }
-.display strong { font-size: 2.1rem; line-height: 1.1; color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.display { position: sticky; bottom: calc(var(--leiste) + .5rem); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1.2rem;
+  background: linear-gradient(120deg, #2a2560, #1b1840); color: #cfcbe8; border-radius: 18px; font-family: var(--schild); box-shadow: 0 10px 30px #0004, 0 0 24px #a99bff33; }
+.display strong { font-size: 2.2rem; line-height: 1.1; color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .warnung { color: var(--rot); font-weight: 600; margin: 0; }
 .warnung:empty { display: none; }
+.aufstellung:not(:empty) { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: .4rem 1rem; }
 
 table { width: 100%; border-collapse: collapse; }
 td, th { padding: .35rem 0; text-align: left; vertical-align: top; font-weight: 400; }
 td:last-child, th:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 1rem; }
 tr.summe > * { border-top: 2px solid; font-weight: 700; }
 
-.monat { table-layout: fixed; background: var(--flaeche); border-radius: 6px; }
+.monat { table-layout: fixed; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
 .monat th, .monat td { text-align: left; padding: .3rem; width: auto; white-space: normal; font-size: .85rem; }
-.monat td { height: 4.2rem; border-top: 1px solid var(--linie); }
-.monat .heute { font-weight: 700; color: var(--licht); }
-.monat a { display: block; margin-top: 2px; padding: 1px 4px; border-radius: 3px; background: var(--kongo); color: #fff; text-decoration: none; font-size: .78rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.monat a.doppelt { background: var(--rot); color: var(--auf); }
+.monat th { color: var(--leise); font-weight: 600; }
+.monat td { height: 4.4rem; border-top: 1px solid var(--linie); }
+.monat .heute { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 999px; font-weight: 700; background: var(--verlauf); color: var(--auf); }
+.monat a { display: block; margin-top: 2px; padding: 1px 5px; border-radius: 6px; background: var(--kongo); color: #fff; text-decoration: none; font-size: .76rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.monat a.doppelt { background: #b3153a; color: #fff; }
 
-.dokument { color-scheme: light; background: #fff; color: var(--text); padding: clamp(1rem, 5vw, 3rem); border-radius: 2px; }
+.dokument { color-scheme: light; background: #fff; color: #1b1840; padding: clamp(1rem, 5vw, 3rem); border-radius: 6px; box-shadow: 0 10px 40px #0003; }
 .dokument h2 { font-size: 1.05rem; margin: 1.2rem 0 .2rem; }
 .dokument p { margin: 0 0 .5rem; }
 .dokument .paar { align-items: start; }
@@ -85,22 +105,26 @@ tr.summe > * { border-top: 2px solid; font-weight: 700; }
 .unterschriften { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 5rem; break-inside: avoid; }
 .unterschriften div { border-top: 1px solid; padding-top: .25rem; font-size: .875rem; }
 
-#meldung { position: fixed; inset: 1rem 1rem auto; z-index: 3; max-width: 40rem; margin: auto; padding: .8rem 1rem; background: var(--rot); color: var(--auf); border-radius: 6px; }
+#meldung { position: fixed; inset: max(1rem, env(safe-area-inset-top)) 1rem auto; z-index: 3; max-width: 40rem; margin: auto; padding: .85rem 1.1rem; background: #b3153a; color: #fff;
+  border-radius: 14px; box-shadow: 0 10px 30px #0005; font-weight: 500; }
 #meldung:empty { display: none; }
-#meldung.gut { background: var(--licht); }
-.hinweis { background: var(--flaeche); border-left: 4px solid var(--licht); border-radius: 6px; padding: .5rem 1rem; margin: 1rem 0; }
+#meldung.gut { background: #2a2560; }
+.hinweis { background: var(--flaeche); border: 1px solid light-dark(#5b3fd640, #a99bff44); border-radius: 16px; padding: .6rem 1.1rem; margin: 1rem 0;
+  box-shadow: 0 0 30px light-dark(#5b3fd612, #a99bff14); }
 .hinweis .knoepfe { margin: .5rem 0; }
-.code { font: 600 2.4rem var(--schild); letter-spacing: .12em; margin: 0; }
-.qr svg { display: block; width: min(15rem, 70vw); height: auto; background: #fff; border-radius: 4px; }
+.code { font: 700 2.6rem var(--schild); font-stretch: condensed; letter-spacing: .12em; margin: 0; color: var(--licht);
+  background: var(--verlauf); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.qr svg { display: block; width: min(15rem, 70vw); height: auto; background: #fff; border-radius: 14px; padding: 4px; }
 textarea.vorlage { font-size: .9rem; line-height: 1.45; }
-label.knopf { display: inline-grid; font-size: 1rem; }
+label.knopf { display: inline-grid; font-size: 1rem; color: var(--auf); }
+label.knopf.zweit { color: var(--text); }
 
 @media print {
   :root { color-scheme: light !important; }
   header, nav, #meldung, .nicht-drucken { display: none !important; }
   body { background: #fff; color: #000; padding: 0; font-size: 10.5pt; line-height: 1.35; }
   main { max-width: none; padding: 0; }
-  .dokument { padding: 0; color: #000; }
+  .dokument { padding: 0; color: #000; box-shadow: none; }
   .dokument section { break-inside: avoid; }
   td { padding: .1rem 0; }
   .dokument h2 { margin-top: .7rem; }
@@ -110,15 +134,15 @@ label.knopf { display: inline-grid; font-size: 1rem; }
 </style>
 </head>
 <body>
-<header><b>LeihFolio</b><a id="stand" href="#/koppeln" role="status"></a></header>
+<header><a class="marke" href="#/vermietungen"><img src="icon-192.png" alt="">LeihFolio</a><a id="stand" href="#/koppeln" role="status"></a></header>
 <div id="meldung" role="alert"></div>
 <main><noscript>LeihFolio braucht JavaScript.</noscript></main>
 <nav aria-label="Bereiche">
-  <a href="#/vermietungen">Vermietungen</a>
-  <a href="#/kalender">Kalender</a>
-  <a href="#/geraete">Geräte</a>
-  <a href="#/geld">Geld</a>
-  <a href="#/einstellungen">Einstellungen</a>
+  <a href="#/vermietungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5H7A2.5 2.5 0 0 0 4.5 7v12A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5h-2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M8.5 12h7M8.5 16h4.5"/></svg>Vermietungen</a>
+  <a href="#/kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/></svg>Kalender</a>
+  <a href="#/geraete"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.5"/><path d="M12 6.5h.01"/></svg>Geräte</a>
+  <a href="#/geld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17v-5M11 17V8M15.5 17v-7M20 17V4.5"/></svg>Geld</a>
+  <a href="#/einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>Einstellungen</a>
 </nav>
 <script src="qrcode.js"></script>
 <script type="module" src="app.js"></script>
