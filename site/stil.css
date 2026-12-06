@@ -51,10 +51,11 @@ section { scroll-margin-top: 70px; padding: clamp(64px, 9vw, 120px) var(--pad) 0
 .kurz b { color: var(--amber); font-weight: 600; }
 
 .visual { position: relative; min-height: 470px; }
-/* Lichtkegel wie im Symbol */
-.kegel { position: absolute; left: 50%; top: -40px; width: 70%; height: 115%; transform: translateX(-35%);
-         background: linear-gradient(#ffb63840, #ffb63800 85%); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(6px); }
-.kegel::before { content: ""; position: absolute; left: 44%; top: 0; width: 12%; height: 22px; background: #fff; border-radius: 3px; box-shadow: 0 0 30px #fff8; }
+/* Logo: die Kiste mit den Mietgeräten, unten rechts neben dem Handy */
+.visual::before { content: ""; position: absolute; right: 0; bottom: -30px; width: 340px; height: 300px; border-radius: 50%;
+                  background: radial-gradient(closest-side, #a99bff38, #ffb6381a 60%, transparent); filter: blur(10px); }
+.logo { position: absolute; right: 0; bottom: -50px; width: clamp(190px, 17vw, 250px); height: auto; z-index: 3; transform: rotate(4deg);
+        filter: drop-shadow(0 18px 26px #000b); }
 
 /* Papier: Rechnung, so wie die App sie druckt */
 .papier { position: absolute; right: 0; top: 30px; width: min(380px, 74%); padding: 26px 26px 22px; border-radius: 10px; transform: rotate(3deg);
@@ -65,7 +66,7 @@ section { scroll-margin-top: 70px; padding: clamp(64px, 9vw, 120px) var(--pad) 0
 .papier table { width: 100%; border-collapse: collapse; }
 .papier td { padding: 3px 0; } .papier td + td { text-align: right; font-variant-numeric: tabular-nums; }
 .papier tr.summe td { border-top: 2px solid #1b1840; font-weight: 700; padding-top: 6px; }
-.papier .stempel { position: absolute; right: 22px; bottom: 54px; transform: rotate(-12deg); border: 2px solid #1f9d74; color: #1f9d74;
+.papier .stempel { position: absolute; right: 22px; top: 22px; transform: rotate(-12deg); border: 2px solid #1f9d74; color: #1f9d74;
                    border-radius: 6px; padding: 2px 8px; font: 700 14px var(--display); letter-spacing: .08em; }
 .papier .fuss { margin-top: 10px; color: #6b6889; font-size: 11px; }
 
@@ -153,6 +154,11 @@ footer a:hover { color: var(--paper); }
 .text h2 { font-size: 26px; text-transform: none; margin: 34px 0 8px; }
 .text p { color: var(--soft); }
 .text a { color: var(--violet); }
+.text b { color: var(--paper); }
+.version { margin-top: 28px; padding: 6px 26px 14px; border-radius: 18px; background: linear-gradient(160deg, #221f33, #1a1729); box-shadow: inset 0 0 0 1px var(--line); }
+.version h2 { display: flex; align-items: baseline; gap: 14px; margin: 18px 0 6px; }
+.version h2 small { font: 400 15px var(--text); color: var(--steel); }
+.version li { color: var(--soft); margin: 4px 0; }
 
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 100px; }
@@ -165,5 +171,6 @@ footer a:hover { color: var(--paper); }
   .papier { width: 80%; padding: 18px; font-size: 11px; }
   .phone { width: 220px; }
   .visual { min-height: 420px; }
+  .logo { width: 130px; right: 0; bottom: -20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

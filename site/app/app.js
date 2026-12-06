@@ -6,6 +6,9 @@ import { alle, schreibe, meta, setzeMeta, allesLoeschen } from './speicher.js';
 import { gleicheAb, einschalten, codeAnbieten, codeEinloesen, gruppeLoeschen } from './abgleich.js';
 import { codeNormal, codeGueltig, codeAnzeige } from './krypto.js';
 
+// Versionsnummer: bei jeder neuen Version hier, in package.json, im Fuß der Website und in CHANGELOG.md / versionen.html erhöhen
+const VERSION = '0.2.0';
+
 // ---------- Anzeige-Helfer ----------
 // html`…` macht eingesetzte Texte unschädlich, nur html`…` selbst bleibt HTML
 class Roh extends String {}
@@ -396,7 +399,7 @@ const ansichten = {
       <h2>Alle Daten löschen</h2>
       <p>Löscht alles, was LeihFolio auf diesem Gerät gespeichert hat.</p>
       <div class="knoepfe"><button class="weg" data-tat="allesWeg">Alle Daten auf diesem Gerät löschen</button></div>
-      <p><small>LeihFolio · <a href="/">Über die App</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></small></p>`}`;
+      <p><small>LeihFolio ${VERSION} · <a href="/versionen">Versionsverlauf</a> · <a href="/">Über die App</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></small></p>`}`;
   },
 
   koppeln(code = '') {
