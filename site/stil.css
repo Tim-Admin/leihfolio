@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light dark;
+  --alu: light-dark(#e8eaf0, #12121c); --flaeche: light-dark(#fff, #1e1f2d); --text: light-dark(#1b1840, #e6e7f0); --leise: light-dark(#565a72, #a9adc4);
+  --linie: light-dark(#c5c9d6, #37394d); --licht: light-dark(#4527c4, #ab9cff); --auf: light-dark(#fff, #14122b);
+  --kongo: #1b1840; --amber: #ffb638;
+  --schild: Bahnschrift, "DIN Alternate", "Roboto Condensed", sans-serif-condensed, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--alu); color: var(--text); font: 1.05rem/1.6 system-ui, sans-serif; }
+header, main, footer { max-width: 50rem; margin: auto; padding: 1rem 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+header a.name { font: 600 1.3rem var(--schild); color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--schild); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); margin: 1.5rem 0 .75rem; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 .75rem; }
+h3 { font-size: 1.15rem; margin: 1.25rem 0 .25rem; }
+a { color: var(--licht); }
+:focus-visible { outline: 3px solid var(--licht); outline-offset: 2px; }
+.leise { color: var(--leise); }
+.knopf { display: inline-grid; place-items: center; min-height: 2.9rem; padding: .5rem 1.3rem; font: 600 1.05rem var(--schild);
+  border: 2px solid var(--licht); border-radius: 4px; background: var(--licht); color: var(--auf); text-decoration: none; }
+.knopf.zweit { background: transparent; color: var(--licht); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.25rem 0; }
+.display { background: var(--kongo); color: #fff; border-radius: 8px; padding: 1.25rem 1.5rem; font-family: var(--schild); }
+.display strong { display: block; color: var(--amber); font-size: 2.4rem; line-height: 1.1; }
+.karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.karte { background: var(--flaeche); border-radius: 8px; padding: .25rem 1.25rem 1rem; }
+.karte p { margin: .25rem 0; }
+ol, ul { padding-left: 1.3rem; }
+li { margin: .25rem 0; }
+details { background: var(--flaeche); border-radius: 8px; padding: .75rem 1.25rem; margin: .5rem 0; }
+summary { cursor: pointer; font: 600 1.1rem var(--schild); }
+footer { border-top: 1px solid var(--linie); margin-top: 3rem; font-size: .9rem; color: var(--leise); }
+footer a { color: inherit; margin-right: 1rem; }

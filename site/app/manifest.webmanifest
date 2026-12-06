@@ -1,0 +1,16 @@
+{
+  "id": "/app/",
+  "name": "LeihFolio",
+  "short_name": "LeihFolio",
+  "description": "Vermietungen planen, Mietverträge und Rechnungen schreiben. Die Daten bleiben auf deinem Gerät.",
+  "lang": "de",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#e8eaf0",
+  "theme_color": "#1b1840",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

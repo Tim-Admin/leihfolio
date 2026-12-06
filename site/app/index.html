@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1840">
+<title>LeihFolio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="Vermietungen planen, Mietverträge und Rechnungen schreiben. Die Daten bleiben auf deinem Gerät.">
+<style>
+:root {
+  color-scheme: light dark; /* folgt dem Gerät, app.js kann es fest einstellen */
+  --alu: light-dark(#e8eaf0, #12121c); --flaeche: light-dark(#fff, #1e1f2d); --text: light-dark(#1b1840, #e6e7f0); --leise: light-dark(#565a72, #a9adc4);
+  --linie: light-dark(#c5c9d6, #37394d); --rahmen: light-dark(#878ca3, #74799a); --licht: light-dark(#4527c4, #ab9cff); --rot: light-dark(#b3153a, #ff8da3);
+  --auf: light-dark(#fff, #14122b); /* Schrift auf Knöpfen und roten Flächen */
+  --kongo: light-dark(#1b1840, #35306e); --amber: #ffb638;
+  --schild: Bahnschrift, "DIN Alternate", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --leiste: 3.6rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--alu); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; padding-bottom: calc(var(--leiste) + 1rem); }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; max-width: 46rem; margin: auto; padding: 1rem; }
+header b { font: 600 1.1rem var(--schild); }
+#stand { font-size: .85rem; color: var(--leise); text-align: right; text-decoration: none; }
+#stand.offline { color: var(--rot); }
+main { max-width: 46rem; margin: auto; padding: 0 1rem; }
+h1, h2 { font-family: var(--schild); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 1.8rem; margin: .25rem 0 1rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+a { color: var(--licht); }
+:focus-visible { outline: 3px solid var(--licht); outline-offset: 2px; }
+
+nav { position: fixed; inset: auto 0 0; z-index: 2; height: var(--leiste); display: flex; justify-content: center; background: var(--flaeche); border-top: 1px solid var(--linie); }
+nav a { flex: 1 1 auto; max-width: 9rem; display: grid; place-items: center; font: clamp(.72rem, 3vw, .95rem) var(--schild); color: var(--leise); text-decoration: none; border-top: 4px solid transparent; }
+nav a[aria-current] { color: var(--text); font-weight: 600; border-color: var(--licht); }
+
+.liste { list-style: none; margin: 0; padding: 0; background: var(--flaeche); border-radius: 6px; }
+.liste li + li { border-top: 1px solid var(--linie); }
+.liste a { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; color: inherit; text-decoration: none; }
+.liste a > :last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+small { display: block; color: var(--leise); font-size: .875rem; }
+
+form { display: grid; gap: 1rem; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .75rem; min-width: 0; }
+legend { font: 600 1.2rem var(--schild); padding: .75rem 0 .5rem; }
+.paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; align-items: end; }
+label { display: grid; gap: .25rem; font-size: .925rem; min-width: 0; }
+label.haken { display: flex; align-items: center; gap: .75rem; background: var(--flaeche); padding: .7rem 1rem; border-radius: 6px; font-size: 1rem; }
+label.haken span { flex: 1; }
+input, select, textarea { font: inherit; color: inherit; width: 100%; min-height: 2.75rem; padding: .5rem .7rem; border: 1px solid var(--rahmen); border-radius: 4px; background: var(--flaeche); }
+input[type=checkbox] { width: 1.4rem; min-height: 1.4rem; accent-color: var(--licht); }
+label.haken input[type=number] { width: 6rem; }
+.speziell { display: grid; grid-template-columns: 1fr 4.5rem 5.5rem; gap: .5rem; }
+.posten { display: grid; grid-template-columns: 1fr 7rem; gap: .5rem; }
+
+button, .knopf { font: 600 1rem var(--schild); min-height: 2.75rem; padding: .5rem 1.1rem; border: 2px solid var(--licht); border-radius: 4px; background: var(--licht); color: var(--auf); cursor: pointer; text-decoration: none; display: inline-grid; place-items: center; }
+button.zweit, .knopf.zweit { background: transparent; color: var(--licht); }
+button.weg { background: transparent; border-color: transparent; color: var(--rot); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+
+.display { position: sticky; bottom: var(--leiste); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 1rem; background: var(--kongo); color: #fff; border-radius: 6px 6px 0 0; font-family: var(--schild); }
+.display strong { font-size: 2.1rem; line-height: 1.1; color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.warnung { color: var(--rot); font-weight: 600; margin: 0; }
+.warnung:empty { display: none; }
+
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: .35rem 0; text-align: left; vertical-align: top; font-weight: 400; }
+td:last-child, th:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 1rem; }
+tr.summe > * { border-top: 2px solid; font-weight: 700; }
+
+.monat { table-layout: fixed; background: var(--flaeche); border-radius: 6px; }
+.monat th, .monat td { text-align: left; padding: .3rem; width: auto; white-space: normal; font-size: .85rem; }
+.monat td { height: 4.2rem; border-top: 1px solid var(--linie); }
+.monat .heute { font-weight: 700; color: var(--licht); }
+.monat a { display: block; margin-top: 2px; padding: 1px 4px; border-radius: 3px; background: var(--kongo); color: #fff; text-decoration: none; font-size: .78rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.monat a.doppelt { background: var(--rot); color: var(--auf); }
+
+.dokument { color-scheme: light; background: #fff; color: var(--text); padding: clamp(1rem, 5vw, 3rem); border-radius: 2px; }
+.dokument h2 { font-size: 1.05rem; margin: 1.2rem 0 .2rem; }
+.dokument p { margin: 0 0 .5rem; }
+.dokument .paar { align-items: start; }
+.adresse { white-space: pre-line; }
+.unterschriften { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 5rem; break-inside: avoid; }
+.unterschriften div { border-top: 1px solid; padding-top: .25rem; font-size: .875rem; }
+
+#meldung { position: fixed; inset: 1rem 1rem auto; z-index: 3; max-width: 40rem; margin: auto; padding: .8rem 1rem; background: var(--rot); color: var(--auf); border-radius: 6px; }
+#meldung:empty { display: none; }
+#meldung.gut { background: var(--licht); }
+.hinweis { background: var(--flaeche); border-left: 4px solid var(--licht); border-radius: 6px; padding: .5rem 1rem; margin: 1rem 0; }
+.hinweis .knoepfe { margin: .5rem 0; }
+.code { font: 600 2.4rem var(--schild); letter-spacing: .12em; margin: 0; }
+.qr svg { display: block; width: min(15rem, 70vw); height: auto; background: #fff; border-radius: 4px; }
+textarea.vorlage { font-size: .9rem; line-height: 1.45; }
+label.knopf { display: inline-grid; font-size: 1rem; }
+
+@media print {
+  :root { color-scheme: light !important; }
+  header, nav, #meldung, .nicht-drucken { display: none !important; }
+  body { background: #fff; color: #000; padding: 0; font-size: 10.5pt; line-height: 1.35; }
+  main { max-width: none; padding: 0; }
+  .dokument { padding: 0; color: #000; }
+  .dokument section { break-inside: avoid; }
+  td { padding: .1rem 0; }
+  .dokument h2 { margin-top: .7rem; }
+  .unterschriften { margin-top: 4rem; }
+  @page { size: A4; margin: 16mm 18mm; }
+}
+</style>
+</head>
+<body>
+<header><b>LeihFolio</b><a id="stand" href="#/koppeln" role="status"></a></header>
+<div id="meldung" role="alert"></div>
+<main><noscript>LeihFolio braucht JavaScript.</noscript></main>
+<nav aria-label="Bereiche">
+  <a href="#/vermietungen">Vermietungen</a>
+  <a href="#/kalender">Kalender</a>
+  <a href="#/geraete">Geräte</a>
+  <a href="#/geld">Geld</a>
+  <a href="#/einstellungen">Einstellungen</a>
+</nav>
+<script src="qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

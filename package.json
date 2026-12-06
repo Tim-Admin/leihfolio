@@ -1,0 +1,17 @@
+{
+  "name": "leihfolio",
+  "private": true,
+  "type": "module",
+  "description": "LeihFolio: Mietpreise, Verträge und Rechnungen für alle, die Geräte vermieten",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/",
+    "datenbank-lokal": "wrangler d1 execute leihfolio --local --file schema.sql",
+    "dev": "wrangler pages dev",
+    "veroeffentlichen": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "qrcode-generator": "^1.4.4",
+    "wrangler": "^4.0.0"
+  }
+}
