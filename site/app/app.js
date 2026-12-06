@@ -7,7 +7,7 @@ import { gleicheAb, einschalten, codeAnbieten, codeEinloesen, gruppeLoeschen } f
 import { codeNormal, codeGueltig, codeAnzeige } from './krypto.js';
 
 // Versionsnummer: bei jeder neuen Version hier, in package.json, im Fuß der Website und in CHANGELOG.md / versionen.html erhöhen
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 
 // ---------- Anzeige-Helfer ----------
 // html`…` macht eingesetzte Texte unschädlich, nur html`…` selbst bleibt HTML

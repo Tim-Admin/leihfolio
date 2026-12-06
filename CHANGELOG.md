@@ -4,6 +4,9 @@ Alle Versionen von LeihFolio mit Datum. Die App heißt seit dem 6. Dezember 2026
 Jede Version ist auf GitHub als Release mit Tag (`v0.1.0`, `v0.2.0` …) gespeichert und auf
 https://leihfolio.mediastreamingserver.xyz/versionen zu sehen.
 
+## 0.3.1 – 2026-12-06
+- Die Website zeigt jetzt, dass LeihFolio für jede Art von Vermietung passt: Beispiele mit Beamer, Anhänger und Bohrhammer statt nur Veranstaltungstechnik.
+
 ## 0.3.0 – 2026-12-06
 - Neu: Übergabe-Checkliste für jede Vermietung zum Ausdrucken. Jedes Gerät mit Zubehör zum Abhaken bei Abholung und Rückgabe, dazu Kaution, Schäden und Unterschriften.
 - Bei jedem Gerät lässt sich das Zubehör eintragen, zum Beispiel Kabel, Stative oder Fernbedienung.
