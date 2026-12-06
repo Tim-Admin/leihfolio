@@ -7,7 +7,7 @@ import { gleicheAb, einschalten, codeAnbieten, codeEinloesen, gruppeLoeschen } f
 import { codeNormal, codeGueltig, codeAnzeige } from './krypto.js';
 
 // Versionsnummer: bei jeder neuen Version hier, in package.json, im Fuß der Website und in CHANGELOG.md / versionen.html erhöhen
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 
 // ---------- Anzeige-Helfer ----------
 // html`…` macht eingesetzte Texte unschädlich, nur html`…` selbst bleibt HTML
@@ -250,6 +250,7 @@ const ansichten = {
       <div class="knoepfe"><button>Speichern</button>
         <button class="zweit" value="vertrag">Vertrag erstellen</button>
         <button class="zweit" value="rechnung">Rechnung erstellen</button>
+        ${daten[v.id] && html`<a class="knopf zweit" href="#/checkliste/${v.id}">Übergabe-Checkliste</a>`}
         ${daten[v.id] && html`<button type="button" class="zweit" data-tat="ics" data-id="${v.id}">In den Kalender</button>`}
         ${daten[v.id] && html`<button type="button" class="weg" data-tat="loeschen">Löschen</button>`}</div>
     </form>
@@ -292,7 +293,8 @@ const ansichten = {
       ${feld('Name', 'name', g.name, 'text', 'required')}
       <div class="paar">${zahl('Kaufpreis in €', 'kaufpreis', g.kaufpreis, 'required')}${zahl('davon Mehrwertsteuer in €', 'mwst', g.mwst)}${feld('Gekauft am', 'kaufdatum', g.kaufdatum, 'date')}</div>
       <div class="paar">${zahl('Wartung pro Jahr in €', 'wartung', g.wartung)}${zahl('Nutzung in Jahren', 'jahre', g.jahre)}${zahl('Vermietungen pro Jahr', 'vermietungen', g.vermietungen)}</div>
-      <small>Aus Kaufpreis, Wartung und Nutzung rechnet die App den Mietpreis. Mit Kaufdatum steht das Gerät auch als Anschaffung in der Jahresübersicht.</small>`)}`;
+      <small>Aus Kaufpreis, Wartung und Nutzung rechnet die App den Mietpreis. Mit Kaufdatum steht das Gerät auch als Anschaffung in der Jahresübersicht.</small>
+      ${mehrzeilig('Zubehör (für die Übergabe-Checkliste, ein Teil pro Zeile oder mit Komma getrennt)', 'zubehoer', g.zubehoer)}`)}`;
   },
 
   arbeit(id) {
@@ -368,6 +370,38 @@ const ansichten = {
             ${!d.stornoVon && d.vermieter.bank && html`<p class="adresse">Bankverbindung: ${d.vermieter.bank}</p>`}`
           : html`${d.regeln.map(([t, x]) => html`<section>${t && html`<h2>${t}</h2>`}<p>${x}</p></section>`)}
             <div class="unterschriften"><div>Ort, Datum, Vermieter</div><div>Ort, Datum, Mieter</div></div>`}
+      </article>`;
+  },
+
+  // Zum Ausdrucken: bei Übergabe und Rückgabe von Hand abhaken und unterschreiben. Wird nicht gespeichert.
+  checkliste(id) {
+    const v = daten[id], e = einst(), r = berechne(v, daten, e);
+    const geraete = v.geraete.map(g => daten[g]).filter(Boolean);
+    document.title = `Übergabe-Checkliste ${v.kunde}`;
+    const kasten = html`<span class="kasten"></span>`;
+    const punkt = (text, linie) => html`<li>${kasten}<span>${text}${linie && html` <span class="schreib"></span>`}</span></li>`;
+    return html`<div class="knoepfe nicht-drucken"><button data-tat="drucken">Drucken oder als PDF speichern</button>
+        <a class="knopf zweit" href="#/vermietung/${id}">Zurück zur Vermietung</a></div>
+      <p class="nicht-drucken"><small>Druck die Liste aus und hake bei Abholung und Rückgabe gemeinsam mit dem Mieter ab. Zubehör trägst du unter „Geräte“ ein.</small></p>
+      <article class="dokument checkliste"><h1>Übergabe-Checkliste</h1>
+        <div class="paar"><p class="adresse"><b>Vermieter</b>\n${e.name}\n${e.adresse}</p>
+          <p class="adresse"><b>Mieter</b>\n${v.kunde}\n${v.adresse}${v.telefon && `\n${v.telefon}`}</p></div>
+        <p>Mietzeit: ${tag(v.von)} bis ${tag(v.bis)}${v.ort && html`<br>Einsatzort: ${v.ort}`}</p>
+        <table class="pruefliste"><tr><th>Gerät und Zubehör</th><th>Übergabe</th><th>Rückgabe</th></tr>
+          ${geraete.map(g => html`<tr><td><b>${g.name}</b>${g.zubehoer && html`<small>${g.zubehoer.split(/\s*[,\n]\s*/).filter(Boolean).join(' · ')}</small>`}</td><td>${kasten}</td><td>${kasten}</td></tr>`)}
+        </table>
+        <div class="paar">
+          <section><h2>Bei der Übergabe</h2><ul class="punkte">
+            ${punkt('Alles vollständig, mit Zubehör und Kabeln')}${punkt('Funktion gezeigt und geprüft')}
+            ${punkt('Vorhandene Schäden unten notiert')}${punkt(`Kaution erhalten (${euro(r.kaution)})`)}</ul></section>
+          <section><h2>Bei der Rückgabe</h2><ul class="punkte">
+            ${punkt('Alles vollständig zurück')}${punkt('Funktion geprüft')}
+            ${punkt('Neue Schäden unten notiert')}${punkt('Kaution zurück, einbehalten:', true)}</ul></section>
+        </div>
+        <h2>Schäden und Bemerkungen</h2>
+        <div class="zeilen"><span></span><span></span><span></span></div>
+        <div class="unterschriften"><div>Übergabe: Ort, Datum, Vermieter</div><div>Übergabe: Ort, Datum, Mieter</div></div>
+        <div class="unterschriften"><div>Rückgabe: Ort, Datum, Vermieter</div><div>Rückgabe: Ort, Datum, Mieter</div></div>
       </article>`;
   },
 
@@ -673,9 +707,9 @@ function zeige() {
   const id = rest.join('/');
   let ansicht = ansichten[name] && name !== 'willkommen' ? name : 'vermietungen';
   if (!daten.einstellungen && !['einstellungen', 'koppeln'].includes(ansicht)) ansicht = 'willkommen';
-  const bereich = { vermietung: 'vermietungen', rechnung: 'vermietungen', dokument: 'vermietungen', geraet: 'geraete', arbeit: 'geraete', buchung: 'geld', koppeln: 'einstellungen' }[ansicht] ?? ansicht;
+  const bereich = { vermietung: 'vermietungen', rechnung: 'vermietungen', dokument: 'vermietungen', checkliste: 'vermietungen', geraet: 'geraete', arbeit: 'geraete', buchung: 'geld', koppeln: 'einstellungen' }[ansicht] ?? ansicht;
   document.title = 'LeihFolio';
-  $('main').innerHTML = ['dokument', 'rechnung'].includes(ansicht) && !daten[id]
+  $('main').innerHTML = ['dokument', 'rechnung', 'checkliste'].includes(ansicht) && !daten[id]
     ? html`<p>Diesen Eintrag gibt es auf diesem Gerät nicht.</p>` : ansichten[ansicht](id || undefined);
   for (const a of document.querySelectorAll('nav a')) a.ariaCurrent = a.hash === `#/${bereich}` ? 'page' : null;
   const form = $('main form');

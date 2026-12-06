@@ -104,6 +104,19 @@ tr.summe > * { border-top: 2px solid; font-weight: 700; }
 .adresse { white-space: pre-line; }
 .unterschriften { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 5rem; break-inside: avoid; }
 .unterschriften div { border-top: 1px solid; padding-top: .25rem; font-size: .875rem; }
+.checkliste .unterschriften { margin-top: 3.5rem; }
+.kasten { display: inline-block; flex: none; width: 1.05rem; height: 1.05rem; border: 1.5px solid #1b1840; border-radius: 3px; vertical-align: middle; }
+.pruefliste { margin: .5rem 0 1rem; }
+.pruefliste th { font-weight: 700; border-bottom: 2px solid #1b1840; }
+.pruefliste td, .pruefliste th { padding: .45rem .5rem .45rem 0; }
+.pruefliste td + td, .pruefliste th + th { width: 5.5rem; text-align: center; padding-left: 0; }
+.pruefliste tr + tr td { border-bottom: 1px solid #d9d7e6; }
+.pruefliste small { color: #5d5a78; }
+.punkte { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .45rem; }
+.punkte li { display: flex; gap: .6rem; align-items: flex-start; }
+.schreib { display: inline-block; width: 6rem; border-bottom: 1px solid; }
+.zeilen { display: grid; gap: 1.7rem; margin-top: 1.4rem; }
+.zeilen span { border-bottom: 1px solid #9c99b3; }
 
 #meldung { position: fixed; inset: max(1rem, env(safe-area-inset-top)) 1rem auto; z-index: 3; max-width: 40rem; margin: auto; padding: .85rem 1.1rem; background: #b3153a; color: #fff;
   border-radius: 14px; box-shadow: 0 10px 30px #0005; font-weight: 500; }
@@ -129,6 +142,7 @@ label.knopf.zweit { color: var(--text); }
   td { padding: .1rem 0; }
   .dokument h2 { margin-top: .7rem; }
   .unterschriften { margin-top: 4rem; }
+  .checkliste .unterschriften { margin-top: 3rem; }
   @page { size: A4; margin: 16mm 18mm; }
 }
 </style>

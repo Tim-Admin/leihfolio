@@ -1,6 +1,6 @@
 # LeihFolio
 
-Kostenlose App für kleine Vermietungen: Mietpreis ausrechnen, Mietvertrag und Rechnung schreiben, Kalender und Einnahmen im Blick.
+Kostenlose App für kleine Vermietungen: Mietpreis ausrechnen, Mietvertrag, Übergabe-Checkliste und Rechnung schreiben, Kalender und Einnahmen im Blick.
 
 **Zur App:** https://leihfolio.mediastreamingserver.xyz
 

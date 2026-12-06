@@ -46,6 +46,18 @@
 
     <div class="visual" aria-hidden="true">
       <img class="logo" src="/logo.webp" width="480" height="466" alt="">
+      <div class="papier liste-papier">
+        <b class="titel">Übergabe-Checkliste</b>
+        <p class="mieter">Erika Mustermann · 19.12. bis 20.12.2026</p>
+        <table>
+          <tr><th>Gerät und Zubehör</th><th>Übergabe</th><th>Rückgabe</th></tr>
+          <tr><td>Musikanlage<small>2 Boxen · Mischpult · 4 XLR-Kabel</small></td><td><i class="ja"></i></td><td><i></i></td></tr>
+          <tr><td>Lichtanlage<small>4 PAR · DMX-Kabel · Stativ</small></td><td><i class="ja"></i></td><td><i></i></td></tr>
+          <tr><td>Nebelmaschine<small>Fernbedienung · Fluid</small></td><td><i class="ja"></i></td><td><i></i></td></tr>
+        </table>
+        <ul><li><i class="ja"></i>Funktion gezeigt und geprüft</li><li><i class="ja"></i>Kaution erhalten (360,00 €)</li></ul>
+        <div class="unterschrift"><span>Erika M.</span><span>Übergabe: Mieter</span></div>
+      </div>
       <div class="papier">
         <b class="titel">Rechnung 2026-014</b>
         <div class="zwei"><span><strong>Von</strong>Musterverleih<br>Hauptstr. 1, Musterstadt</span><span><strong>An</strong>Erika Mustermann<br>Beispielweg 2, Musterdorf</span></div>
@@ -58,18 +70,6 @@
         </table>
         <span class="stempel">BEZAHLT</span>
         <p class="fuss">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
-      </div>
-      <div class="phone">
-        <div class="ph-top">LeihFolio<span>● abgeglichen</span></div>
-        <div class="ph-h">Erika Mustermann</div>
-        <div class="ph-body">
-          <div class="ph-card"><span>Musikanlage<small>Sa 19.12. bis So 20.12.</small></span><i></i></div>
-          <div class="ph-card"><span>Lichtanlage</span><i></i></div>
-          <div class="ph-card"><span>Nebelmaschine</span><i class="aus"></i></div>
-          <div class="ph-card"><span>Lieferung<small>20 km</small></span><i></i></div>
-        </div>
-        <div class="ph-preis"><small>Kaution<br>360,00 €</small><strong>113,50 €</strong></div>
-        <div class="ph-nav"><b>Vermietungen</b><span>Kalender</span><span>Geräte</span><span>Geld</span></div>
       </div>
     </div>
 
@@ -86,7 +86,7 @@
     <p class="intro">Alles, was du zum Vermieten brauchst, ohne Tabellen, ohne Abo und ohne Konto.</p>
     <div class="karten">
       <div class="karte"><svg class="icon"><use href="#i-rechner"/></svg><h3>Mietpreis</h3><p>Aus Kaufpreis, Wartung und Nutzung rechnet die App, was ein Miettag kosten sollte. Weitere Tage, Lieferung, Aufbau und eigene Arbeiten kommen dazu. Die Kaution auch.</p></div>
-      <div class="karte"><svg class="icon"><use href="#i-papier"/></svg><h3>Vertrag und Rechnung</h3><p>Mit einem Tipp fertig zum Drucken oder als PDF. Rechnungsnummern laufen automatisch weiter, Stornos inklusive. Den Vertragstext passt du selbst an.</p></div>
+      <div class="karte"><svg class="icon"><use href="#i-papier"/></svg><h3>Vertrag, Checkliste, Rechnung</h3><p>Mit einem Tipp fertig zum Drucken oder als PDF. Die Übergabe-Checkliste listet jedes Gerät mit Zubehör zum Abhaken bei Abholung und Rückgabe. Rechnungsnummern laufen automatisch weiter, Stornos inklusive.</p></div>
       <div class="karte"><svg class="icon"><use href="#i-kalender"/></svg><h3>Kalender</h3><p>Du siehst sofort, wenn ein Gerät doppelt vermietet wäre. Termine übernimmst du mit einem Tipp in Google, Apple oder Outlook.</p></div>
       <div class="karte"><svg class="icon"><use href="#i-geld"/></svg><h3>Geld</h3><p>Einnahmen, Ausgaben und Anschaffungen pro Jahr, offene Rechnungen im Blick. Für die Steuer als Tabelle zum Herunterladen.</p></div>
       <div class="karte"><svg class="icon"><use href="#i-offline"/></svg><h3>Wie eine echte App</h3><p>Auf den Startbildschirm legen, im eigenen Fenster öffnen, auch ohne Internet nutzen. Auf Handy, Tablet und Computer.</p></div>
@@ -100,7 +100,7 @@
     <div class="schritte">
       <div class="schritt"><h3>Geräte eintragen</h3><p>Name, Kaufpreis, fertig. Dazu Arbeiten wie Aufbau oder Lieferung, pauschal oder pro Kilometer.</p></div>
       <div class="schritt"><h3>Vermietung anlegen</h3><p>Kunde, Zeitraum und Geräte wählen. Den Preis siehst du sofort, einen eigenen Endpreis kannst du jederzeit setzen.</p></div>
-      <div class="schritt"><h3>Vertrag und Rechnung</h3><p>Vertrag zum Unterschreiben, Rechnung mit fortlaufender Nummer. Bezahlt-Datum eintragen, die Jahresübersicht rechnet mit.</p></div>
+      <div class="schritt"><h3>Vertrag, Übergabe, Rechnung</h3><p>Vertrag zum Unterschreiben, Checkliste zum Abhaken bei der Übergabe, Rechnung mit fortlaufender Nummer. Bezahlt-Datum eintragen, die Jahresübersicht rechnet mit.</p></div>
     </div>
   </section>
 
@@ -162,6 +162,6 @@
   </section>
 </main>
 
-<footer><span>LeihFolio 0.2.0 · kostenlos und quelloffen</span><span><a href="/versionen">Versionsverlauf</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://github.com/Tim-Admin/leihfolio" rel="noopener">GitHub</a></span></footer>
+<footer><span>LeihFolio 0.3.0 · kostenlos und quelloffen</span><span><a href="/versionen">Versionsverlauf</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://github.com/Tim-Admin/leihfolio" rel="noopener">GitHub</a></span></footer>
 </body>
 </html>
