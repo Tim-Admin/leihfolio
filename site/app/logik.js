@@ -2,7 +2,22 @@
 
 export const FORMAT = 1; // Aufbau der gespeicherten Daten, für spätere Umstellungen
 
-export const VERTRAG = `Mietgegenstand: Vermietet werden: {geraete}. Der Mieter prüft die Geräte bei der Übergabe. Mängel, die dabei auffallen, werden auf diesem Vertrag notiert.
+export const VERTRAG = `Mietgegenstand: Vermietet werden: {geraete}. Der Mieter prüft die Mietsache bei der Übergabe. Mängel, die dabei auffallen, werden auf diesem Vertrag notiert.
+
+Mietpreis: Der Mietpreis von {preis} ist spätestens bei der Übergabe fällig.
+
+Kaution: Die Kaution von {kaution} ist vor der Übergabe fällig. Der Mieter bekommt sie zurück, sobald die Mietsache vollständig und unbeschädigt zurück ist. Abgezogen werden nur Kosten, für die der Mieter nach diesem Vertrag aufkommen muss.
+
+Umgang mit der Mietsache: Der Mieter behandelt die Mietsache sorgfältig und nutzt sie nur so, wie sie gedacht ist. Er verändert sie nicht und gibt sie nicht ohne Zustimmung des Vermieters an andere weiter. Schäden meldet er sofort.
+
+Schäden und Verlust: Der Mieter haftet für Schäden und Verlust, die er oder Dritte, denen er die Mietsache überlässt, verschulden. Für normale Abnutzung haftet er nicht.
+
+Rückgabe: Die Mietsache ist spätestens am {rueckgabe} zurückzugeben. Bei verspäteter Rückgabe kostet jeder angefangene weitere Tag {tagespreis}.
+
+Genehmigungen: Um Genehmigungen, die für die Nutzung nötig sind, kümmert sich der Mieter.`;
+
+// Frühere Mustertexte: wer sie nie geändert hat, bekommt automatisch den aktuellen
+const ALTE_VERTRAEGE = [`Mietgegenstand: Vermietet werden: {geraete}. Der Mieter prüft die Geräte bei der Übergabe. Mängel, die dabei auffallen, werden auf diesem Vertrag notiert.
 
 Mietpreis: Der Mietpreis von {preis} ist spätestens bei der Übergabe fällig.
 
@@ -14,7 +29,8 @@ Schäden und Verlust: Der Mieter haftet für Schäden und Verlust, die er oder D
 
 Rückgabe: Die Geräte sind spätestens am {rueckgabe} zurückzugeben. Bei verspäteter Rückgabe kostet jeder angefangene weitere Tag {tagespreis}.
 
-Genehmigungen: Um Genehmigungen, die für die Nutzung nötig sind, kümmert sich der Mieter.`;
+Genehmigungen: Um Genehmigungen, die für die Nutzung nötig sind, kümmert sich der Mieter.`];
+export const vertragstext = t => ALTE_VERTRAEGE.includes(String(t ?? '').replace(/\r/g, '').trim()) ? VERTRAG : t;
 
 export const STANDARD = {
   id: 'einstellungen', typ: 'einstellungen', name: '', adresse: '', steuernummer: '', bank: '',

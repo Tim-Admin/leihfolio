@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   STANDARD, VERTRAG, berechne, tage, mische, konflikte, jahr, csv,
-  naechsteNummer, rechnung, doppelteNummern, regeln, kalenderDatei, sicherungLesen,
+  naechsteNummer, rechnung, doppelteNummern, regeln, kalenderDatei, sicherungLesen, vertragstext,
 } from '../site/app/logik.js';
 
 const daten = {
@@ -114,6 +114,16 @@ test('Vertragstext: Platzhalter, Überschriften, Absätze', () => {
   assert.ok(r.every(([, text]) => !text.includes('{')));
   assert.deepEqual(regeln('Ohne Überschrift ein Satz.\n\nA: {fehlt}', {}), [['', 'Ohne Überschrift ein Satz.'], ['A', '{fehlt}']]);
   assert.equal(regeln('', {}).length, regeln(VERTRAG, {}).length);
+});
+
+test('alter unveränderter Mustertext wird durch den aktuellen ersetzt, eigener Text bleibt', () => {
+  const alt = VERTRAG.replace('prüft die Mietsache', 'prüft die Geräte').replace('sobald die Mietsache vollständig und unbeschädigt zurück ist', 'sobald die Geräte vollständig und unbeschädigt zurück sind')
+    .replace(/Umgang mit der Mietsache:.*/, 'Umgang mit den Geräten: Der Mieter behandelt die Geräte sorgfältig, schützt sie vor Nässe, öffnet sie nicht und verleiht sie nicht weiter. Schäden meldet er sofort.')
+    .replace('denen er die Mietsache überlässt', 'denen er die Geräte überlässt').replace('Die Mietsache ist spätestens', 'Die Geräte sind spätestens');
+  assert.equal(vertragstext(alt.replace(/\n/g, '\r\n')), VERTRAG);
+  assert.equal(vertragstext('Mein eigener Vertrag'), 'Mein eigener Vertrag');
+  assert.equal(vertragstext(VERTRAG), VERTRAG);
+  assert.ok(!/öffnet|Kabel|Gäste|GEMA/.test(VERTRAG));
 });
 
 test('Kalender-Datei: ganztägig, Ende am Tag nach der Rückgabe, Sonderzeichen geschützt', () => {

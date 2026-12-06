@@ -1,13 +1,13 @@
 import {
   FORMAT, STANDARD, VERTRAG, num, summe, berechne, mische, konflikte, jahr, csv,
-  rechnung, doppelteNummern, regeln, kalenderDatei, sicherungLesen,
+  rechnung, doppelteNummern, regeln, kalenderDatei, sicherungLesen, vertragstext,
 } from './logik.js';
 import { alle, schreibe, meta, setzeMeta, allesLoeschen } from './speicher.js';
 import { gleicheAb, einschalten, codeAnbieten, codeEinloesen, gruppeLoeschen } from './abgleich.js';
 import { codeNormal, codeGueltig, codeAnzeige } from './krypto.js';
 
 // Versionsnummer: bei jeder neuen Version hier, in package.json, im Fuß der Website und in CHANGELOG.md / versionen.html erhöhen
-const VERSION = '0.3.1';
+const VERSION = '0.3.2';
 
 // ---------- Anzeige-Helfer ----------
 // html`…` macht eingesetzte Texte unschädlich, nur html`…` selbst bleibt HTML
@@ -45,7 +45,7 @@ let gesichert;     // letzte Sicherungsdatei
 let angeboten;     // gerade angezeigter Code für ein neues Gerät
 let getippt = false; // solange nichts getippt wurde, darf der Abgleich die Seite auffrischen
 const liste = typ => Object.values(daten).filter(e => e.typ === typ && !e.geloescht);
-const einst = () => ({ ...STANDARD, ...daten.einstellungen });
+const einst = () => { const e = { ...STANDARD, ...daten.einstellungen }; return { ...e, vertrag: vertragstext(e.vertrag) }; };
 
 // Andere offene Fenster mit LeihFolio auf dem gleichen Gerät mitnehmen
 const kanal = 'BroadcastChannel' in globalThis ? new BroadcastChannel('leihfolio') : null;
@@ -392,10 +392,10 @@ const ansichten = {
         </table>
         <div class="paar">
           <section><h2>Bei der Übergabe</h2><ul class="punkte">
-            ${punkt('Alles vollständig, mit Zubehör und Kabeln')}${punkt('Funktion gezeigt und geprüft')}
+            ${punkt('Alles vollständig, mit Zubehör')}${punkt('Zustand und Funktion gemeinsam geprüft')}
             ${punkt('Vorhandene Schäden unten notiert')}${punkt(`Kaution erhalten (${euro(r.kaution)})`)}</ul></section>
           <section><h2>Bei der Rückgabe</h2><ul class="punkte">
-            ${punkt('Alles vollständig zurück')}${punkt('Funktion geprüft')}
+            ${punkt('Alles vollständig zurück')}${punkt('Zustand und Funktion geprüft')}
             ${punkt('Neue Schäden unten notiert')}${punkt('Kaution zurück, einbehalten:', true)}</ul></section>
         </div>
         <h2>Schäden und Bemerkungen</h2>
