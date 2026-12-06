@@ -5,4 +5,4 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "leihfolio"
-database_id = "00000000-0000-0000-0000-000000000000" # wird beim Einrichten durch die echte ID ersetzt
+database_id = "8a93e125-84c7-4a35-9a89-1a61c2953ce2" # Wer selbst veröffentlicht: eigene ID von „wrangler d1 create“ eintragen
